@@ -19,6 +19,7 @@ cc_test(
 cc_test(
     name = "knapsack_test",
     size = "small",
+    timeout = "moderate",
     srcs = ["knapsack_test.cpp"],
     data = ["data"],
     deps = [

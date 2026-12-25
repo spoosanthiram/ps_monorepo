@@ -3,6 +3,8 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <format>
+#include <iostream>
 #include <limits>
 #include <random>
 
@@ -354,6 +356,45 @@ std::vector<std::vector<int>> pascal_triangle(uint32_t n)
     }
 
     return pt;
+}
+
+double find_median(const std::vector<int>& array_x, const std::vector<int>& array_y)
+{
+    if (array_x.empty() && array_y.empty()) {
+        return std::numeric_limits<double>::infinity();
+    }
+
+    if (array_x.size() > array_y.size()) {
+        return find_median(array_y, array_x);
+    }
+
+    const int m = array_x.size();
+    const int n = array_y.size();
+
+    int lo = 0;
+    int hi = m;
+    while (lo <= hi) {
+        const int partition_x = (lo + hi) / 2;
+        const int max_left_x = (partition_x == 0) ? std::numeric_limits<int>::min() : array_x[partition_x - 1];
+        const int min_right_x = (partition_x == m) ? std::numeric_limits<int>::max() : array_x[partition_x];
+
+        const int partition_y = ((m + n + 1) / 2) - partition_x;
+        const int max_left_y = (partition_y == 0) ? std::numeric_limits<int>::min() : array_y[partition_y - 1];
+        const int min_right_y = (partition_y == n) ? std::numeric_limits<int>::max() : array_y[partition_y];
+
+        if (max_left_x > min_right_y) {
+            hi = partition_x - 1;
+        }
+        else if (max_left_y > min_right_x) {
+            lo = partition_x + 1;
+        }
+        else {
+            return ((m + n) % 2 == 1) ? std::max(max_left_x, max_left_y)
+                                      : (std::max(max_left_x, max_left_y) + std::min(min_right_x, min_right_y)) / 2.0;
+        }
+    }
+
+    return std::numeric_limits<double>::infinity();
 }
 
 } // namespace ps::algo
