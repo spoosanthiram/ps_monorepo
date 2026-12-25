@@ -80,4 +80,10 @@ void rotate(std::vector<std::vector<int>>& A);
 ///
 std::vector<std::vector<int>> pascal_triangle(uint32_t n);
 
+/// @brief Find median, given two sorted arrays
+///        This implementation don't merge them into one array
+///        rather partitions two array such that middle element
+///        can be found
+double find_median(const std::vector<int>& array_x, const std::vector<int>& array_y);
+
 } // namespace ps::algo

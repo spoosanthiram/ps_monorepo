@@ -27,7 +27,7 @@ cc_library(
     hdrs = ["image_dataset.h"],
     data = ["//ai/deep_learning/dataset:cat_and_non-cat"],
     deps = [
-        "@hdf5//:hdf5_cpp",
+        "//third_party:hdf5_cpp",
     ],
 )
 

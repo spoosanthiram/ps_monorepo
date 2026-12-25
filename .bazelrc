@@ -2,3 +2,7 @@ build --features=external_include_paths
 
 build --cxxopt=-std=c++23
 build --cxxopt=-Wall
+
+build --cxxopt=-Wno-private-header
+
+build --per_file_copt=external/.*boringssl.*@-Wno-error

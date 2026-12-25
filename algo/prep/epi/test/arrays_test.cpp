@@ -270,3 +270,34 @@ TEST_CASE("Arrays Pascal Triangle")
     REQUIRE(pt[4] == std::vector<int>{1, 4, 6, 4, 1});
     REQUIRE(pt[5] == std::vector<int>{1, 5, 10, 10, 5, 1});
 }
+
+TEST_CASE("Arrays Find Mean")
+{
+    double median = ps::algo::find_median(std::vector<int>{}, std::vector<int>{});
+    REQUIRE(median == std::numeric_limits<double>::infinity());
+    {
+        std::vector<int> x{};
+        std::vector<int> y{3};
+        REQUIRE(ps::algo::find_median(x, y) == 3.0);
+    }
+    {
+        std::vector<int> x{2};
+        std::vector<int> y{};
+        REQUIRE(ps::algo::find_median(x, y) == 2.0);
+    }
+    {
+        std::vector<int> x{1, 3};
+        std::vector<int> y{2};
+        REQUIRE(ps::algo::find_median(x, y) == 2.0);
+    }
+    {
+        std::vector<int> x{1, 2};
+        std::vector<int> y{3, 4};
+        REQUIRE(ps::algo::find_median(x, y) == 2.5);
+    }
+    {
+        std::vector<int> x{1, 7, 9, 15, 16, 19, 23, 25, 29};
+        std::vector<int> y{2, 3, 5, 6, 8, 10, 11, 14, 17, 18, 27};
+        REQUIRE(ps::algo::find_median(x, y) == 12.5);
+    }
+}

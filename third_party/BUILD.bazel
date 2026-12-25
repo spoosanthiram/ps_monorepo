@@ -1,0 +1,8 @@
+alias(
+    name = "hdf5_cpp",
+    actual = select({
+        "@platforms//os:linux": "@hdf5_linux//:hdf5_cpp",
+        "@platforms//os:macos": "@hdf5_macos//:hdf5_cpp",
+    }),
+    visibility = ["//visibility:public"],
+)
